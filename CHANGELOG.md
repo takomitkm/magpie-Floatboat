@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.1.17 — 2026-12-14
+
+- **新增 Magpie Ban risk 声明**：`magpie.providers.floatboat.risk` 设为「Floatboat accounts used through this relay have been marked as banned by the upstream service.」。
+- 该字段是 Magpie v0.1.6458+ 支持的声明式渠道封号风险（`internal/plugin/risk.go` 读 `ProviderRisk`）：插件作者在自己仓库声明，宿主在 Provider 卡片与首次登录流程展示提示，不再依赖 core 的硬编码 `SUBS.risk` 名单（见 yetone/magpie#9171）。
+- 声明依据：实际观察到的 `newapiBanned: true`（`/api/desktop/user/me`）与 `/v1/chat/completions` 403 `access_denied`，见 yetone/magpie#9171 评论 7687694445。
+- 只新增声明字段，不改 provider ID、不新建 provider、不动 `registry-entry.json` 的注册结构。
+- 验证：`node --test tests/*.test.mjs` 全绿，`node scripts/check.mjs` 通过，`node scripts/smoke.mjs` 正常；`package.json` 解析与 `src/manifest.mjs` 读取 `floatboat.risk` 经测试确认。
+
 ## 0.1.16 — 2026-12-12
 
 - 无余额时改标准文案「未提供额度数据」，不再用 `aside: true` + 「上游没有返回余额」冒充附加窗口。
